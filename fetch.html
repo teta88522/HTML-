@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <div id="container">
+
+  </div>
+ <script>
+  // Ajax(Asynchronous Javascript And Xml1)
+  fetch('http://192.168.0.9:3000/students/all') // json = 문자열 
+  .then(resp => resp.json())       // json 문자열 => js 객체.
+  .then(data => {
+   const ulDom = document.createElement('ul'); // <ul></ul>
+    for(let ele of data){
+    // console.log(ele)
+    const lidom = document.createElement('li') 
+    lidom.innerHTML +=`${ele.NAME},${ele.STUDNO}`
+    ulDom.appendChild(lidom) 
+}
+document.querySelector('#container').appendChild(ulDom)
+
+      
+  })
+  
+  .catch(console.log)
+
+  const ary = [{studno:1101, name:'홍길동', score:80},];
+  const ulDom = document.createElement('ul'); // <ul></ul>
+  ulDom.innerHTML = 'Hello' // <ul>hello</ul>
+  const lidom = document.createElement('li')
+  lidom.innerHTML = 'Apple';
+  ulDom.appendChild(lidom)
+  console.log(ulDom)
+
+ </script> 
+</body>
+</html>
