@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>구구단</title>
+</head>
+<body>
+    <form name="gugudan">
+        <label>단 입력 : <input type="text" id="dan"></label>
+        <button type="button" id="btn">출력</button>
+    </form>
+    <div id="result">
+
+    </div>
+
+    <script>
+        // 출력 버튼이 클릭되면 입력된 단만 출력
+        //1.웹요소 접근
+           // 단 입력상자, 출력 버튼 ,결과 삽입 위치
+
+        //2. 출력버튼 이벤트 연결(이벤트 종류)
+        //3.핸들러 정의(함수정의 -내용 구구단(지정된 단) 작성)
+        //4.지정된 위치에 삽입
+        let btn = document.querySelector('#btn')
+        let dan = document.querySelector('#dan')
+        let result = document.querySelector('#result')
+        console.log(result)
+        // 출력 버튼이 클릭되면 입력된 단만 출력
+
+        btn.onclick = danFunc
+
+        function danFunc(){
+        result.innerHTML = ''
+        if(Number(dan.value) == 0){
+            alert('0은 다메요')
+            }
+            else{
+
+            for(let i = 1 ; i<=9 ; i++){
+            result.innerHTML += (`${Number(dan.value)} * ${i} =${Number(dan.value)* i} <br>`)}
+}
+
+
+
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    #container{
+    margin: 0 auto;
+    text-align: center;
+    width: 1000px;
+
+    }
+
+    
+
+
+    #result{
+      width:  500px;
+      height: 500px;
+      margin: 0 auto;
+      border: 1px solid #ccc;
+    }
+
+
+    ul{
+      list-style: none;
+      padding:10px 0;
+    }
+
+
+    a{
+      display: inline-block;
+      text-decoration: none;
+      border: 1px solid #ccc;
+      padding: 10px;
+      width: 140px;
+
+    }
+
+    #rrred{
+      background-color: red;
+    }
+
+    #bbblue{
+      background-color: blue;
+    }
+    #gggreen{
+      background-color: green;
+    }
+  </style>
+</head>
+<body>
+  <div id="container">
+  <ul>
+    <li><a href="#"  id="rrred" onclick ="changeBG('red')">빨강</a>
+    <a href="#"  id="bbblue" onclick ="changeBG('blue')">파랑</a>
+    <a href="#"   id="gggreen"onclick= "changeBG('green')" >초롱</a></li>
+  </ul>
+  </div>
+  <div id="result">
+
+  </div>
+  <script>
+    function changeBG(color){
+      let result = document.querySelector('#result')
+      result.style.backgroundColor = color;
+    }
+  </script>
+</body>
+</html>

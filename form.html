@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>폼</title>
+  <style>
+    #container {
+      width: 900px;
+      margin: 0 auto
+    }
+    form label{
+      width: 100px;
+      display: inline-block;
+    }
+    .redtext{
+      color: red;
+    }
+    input:read-only{
+      background-color: #ddd;
+    }
+    /* 라디오 버튼,체크박스가 선택(ckecked)이 됐을때 레이블 글자색을 파랑색으로 지정 */
+    input:checked + span{
+      color: blue;
+    }
+
+    /* input:enabled{
+      background-color: yellow;
+    } */
+
+    /* input:disabled{
+      background-color: #f00;
+    } */
+     li{
+      list-style: none;
+     }
+     .float label{
+      width: 100px;
+      float: left;
+     }
+
+     .abc{
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+     }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <h1>폼 만들기</h1>
+    <form action="login.php" method="post" name="login">
+      <fieldset>
+        <legend>로그인 정보</legend>
+        <ul>
+          <li>
+        <label for="u_id">아이디<span class="redtext">*</span></label>
+        <input type="text" id="u_id" name="u_id" size="10" maxlength="5" value="abc"  autofocus required>
+        </li>
+        <li>
+        <label for="pw">비밀번호<span class="redtext">*</span></label>
+        <input type="password" id="pw" name="pw required">
+        </li>
+        <li>
+          <label for="pwc">비밀번호 확인<span class="redtext"></span></label>
+          <input type="password" name="pwc" id="pwc">
+        </li>
+        </ul>
+      </fieldset>
+      <fieldset>
+        <legend>데이터 체크</legend>
+        <ul>
+          <li>
+            <label for="search">검색창</label>
+            <input type="search" name="search" id="search" disabled>
+          </li>
+          <li>
+            <label for="url">홈페이지</label>
+            <input type="url" name="url" id="url" value="YEDAM CUP" readonly>
+          </li>
+          <li>
+            <label for="email">이메일</label>
+            <input type="email" name="email" id="email">
+          </li>
+          <li>
+            <label for="tel">전화번호</label>
+            <input type="tel" name="tel" id="tel" placeholder="-없이 숫자만 입력하시오">
+          </li>
+        </ul>
+      </fieldset>
+      <fieldset>
+        <legend>선택하기</legend>
+        <ul>
+          
+          <li><label>SNS</label>
+            <label><input type="radio" name="sns" value="insta"><span>인스타그램</span></label>
+            <label><input type="radio" name="sns" value="facebook" checked><span>페이스북</span></label>
+            <label><input type="radio" name="sns" value="x"><span>X</span></label></li>
+            <li>
+              <label>좋아하는 색</label>
+            <label><input type="checkbox" name="color" value="blue" checked><span>blue</span></label>
+            <label><input type="checkbox" name="color" value="red"><span>red</span></label>
+            <label><input type="checkbox" name="color" value="yellow"><span>yellow</span></label>
+            </li>
+            <li>
+              <label for="file">파일전송</label>
+              <input type="file" id="file" name="file">
+            </li>
+            <li><label for="sel_color">색선택</label>
+            <input type="color" id="sel_color" name="sel_color"></li>
+        </ul>
+
+      </fieldset>
+      <fieldset>
+        <legend>숫자입력
+        </legend>
+        <ul>
+          <li>
+            <label for="number">스핀박스</label>
+            <input type="number" id="number" name="number" min="0" max="10" value="1" step="2">
+          </li>
+          <li>
+            <label for="range">슬라이더</label>
+            <input type="range" id="range" name="range" min="0" max="10" value="1" step="2">
+          </li>
+        </ul>
+      </fieldset>
+      <fieldset>
+        <legend>날짜데이터</legend>
+        <ul>
+          <li><label for="date">날짜</label>
+          <input type="date" name="date" id="date"></li>
+          <li><label for="month">월</label>
+          <input type="month" name="month" id="month"></li>
+          <li><label for="week">주</label>
+          <input type="week" name="week" id="week"></li>
+          <li><label for="datetime">시</label>
+          <input type="datetime-local" name="datetime" id="datetime"></li>
+        </ul>
+      </fieldset>
+      <fieldset class="float">
+        <legend>기타 입력태그</legend>
+        <ul>
+          <li>
+            <label for="memo">메모</label>
+            <textarea name="memo" id="memo" cols="50" rows="5" 
+            placeholder="자기소개를 간단히 적어주세요"></textarea>
+          </li>
+          <li>
+            <label for="gongji">공지사항</label>
+            <textarea name="gongji" id="gongji" cols="50" raws="5" readonly>
+공지사항
+  1.내일은 평가가 있습니다 (7~8교시)
+  2.결석하지 마세요
+  3.결석을 하거나, 60점 이하는 재시험이 있습니다
+  4.재시험은 80점이 만점입니다, 8교시 이후 남아서 시험을 봅니다
+            </textarea>
+          </li>
+          <li>
+            <label>색상선택</label>
+            <select id="select">
+              <optgroup label="따뜻">             
+              <option value="red">빨강</option>
+              <option value="orange">주황</option>
+              <option value="yellow">노랑</option>
+              <option value="green">초록</option></optgroup>
+              <optgroup label="추움">            
+              <option value="blue" selected>파랑</option>
+              <option value="deepblue">남색</option>
+              <option value="purple">보라</option></optgroup>
+
+            </select>
+          </li>
+          <li>
+            <label for="datalist">입력/선택</label>
+            <input type="text" id="datalist" list="d_list">
+            <datalist id = "d_list">
+              <option value="insta">인스타그램</option>
+              <option value="X">엑스</option>
+              <option value="facebook">페이스북</option>
+            </datalist> 
+          </li>
+        </ul>
+      </fieldset>
+      <fieldset class="abc">
+        <input type="submit" value="전송버튼">
+        <input type="reset" value="취소">
+        <input type="button" value="창열기" onclick="window.open()">
+        <br>
+        <button type="submit">전송버튼</button>
+        <button type="reset">취소버튼</button>
+        <button type="button"  onclick="window.open()">창열기</button>
+      </fieldset>
+    </form>
+  </div>
+</body>
+</html>

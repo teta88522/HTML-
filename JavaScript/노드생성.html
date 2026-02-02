@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>노드생성</title>
+  <style>
+    .accent{
+      background-color: antiquewhite;
+    }
+    #result{
+      width: 200px;
+      height : 200px;
+      background-color: aqua;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>노드생성</h1>
+  <div id="result"></div>
+  <script>
+    //<p class = 'accent'>주문완료 <p>
+      for (let i = 0 ; i < 5 ; i++){
+        let result = document.querySelector('#result')
+        //태그생성
+        let nodep = document.createElement('p');
+        //텍스트 생성
+        let nodetext = document.createTextNode('주문완료');
+        //부모에 더하기
+        nodep.appendChild(nodetext)
+        //속성 추가 
+        nodep.setAttribute('class','accent')
+        result.appendChild(nodep)
+      }
+      
+  </script>
+  
+</body>
+</html>

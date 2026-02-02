@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로또번호</title>
+    <style>
+        #container{
+            width: 400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        #lotto{
+            background: rgb(139, 207, 206);
+            padding: 10px;
+            margin: 10px;
+        }
+        button{
+            border-radius: 20px;
+            font-weight: bold;
+            padding: 15px 20px;
+            background: rgb(163, 202, 188);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <h1>로또 번호 발생기</h1>
+        <button type="button" id="btn">클릭</button>
+        <div id="lotto"></div>
+    </div>
+    <script>
+    let btn = document.querySelector('#btn')
+    let lotto = document.querySelector('#lotto')
+    let lottoN = [];
+    let num = 0;
+
+    btn.onclick = function(){
+        for(let i = 0 ; i < 6 ; i ++){
+        num = Math.floor(Math.random() * 46 + 1)
+        if(lottoN.indexOf(num) == -1){
+            lottoN[i] = num
+        }
+        else {
+            i--
+        }
+        }
+        return lotto.innerHTML = lottoN.join('\t')
+        }
+
+
+
+    
+    </script>
+</body>
+</html>

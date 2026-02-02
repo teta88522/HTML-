@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>반복문2</title>
+</head>
+<body>
+  <h1>반복문2</h1>
+  <script>
+    // while 반복문 : 횟수 보다 조건을 체크해서 반복할 때 사용
+    // while(조건)(실행문) 
+    // 1에서 10까지 합을 구하기
+    // 합이 20을 넘는 순간의 su와 합을 출력
+    let su = 0; 
+    let sum = 0;
+    while(sum < 20){
+      su ++;
+      sum += su;
+
+      console.log(`${su} -> ${sum}`);
+      // if(sum > 20) break;
+    }
+    console.log(`마지막 su! ${su}-> 합 ${sum}`)
+
+    // do-while() 
+    // 무조건 1번 실행 -> 조건 체크
+    // 5에서 10까지의 짝수합 구하기
+    su = 5;
+    sum = 0;
+    do{
+      if(su % 2 == 0)
+      sum += su
+      console.log(`마지막 su! ${su}-> 합 ${sum}`)
+      su++
+      }while(su<=10)
+
+      //숫자 맞추기
+      // 무작위 수 발생(난수) - 1부터 50까지의 수
+      // 수학객체 : parseInt(Math.random() * 50) + 1(초깃갑)
+      //반복문
+        //수 입력 받기(prompt)
+          //비교 - 난수 > 입력받은 수 => UP 하세요     반복 해야하는 것들 
+          //비교 - 난수 < 입력받은 수 => 다운 하세요
+        //비교 - 난수 == 입력값 => 축하합니다 - 탈출 
+    // ----------------------------------------------------------------------------------------------
+        // let su = parseInt(prompt('0~50 사이의 수를 입력하세요', 10))
+        // let number = 0
+
+
+        // let com = parseInt(Math.random() * 50) + 1  // 0.1578 이런식으로 나오는 경우가 있어 방지용
+        // console.log(`난수 값${com}`);
+
+        // while(true){
+
+        //   if(com == su){
+        //     console.log(`난수 값${com}, su 값 ${su}로 두 값이 같아졌습니다`)
+        //     console.log(`시도 횟수${number}`)
+        //     break}
+
+        //   else if(com > su){
+        //     su ++
+        //     console.log(su)
+        //     number ++
+        //   }
+
+        //   else {
+        //     su --
+        //     console.log(su)
+        //     number++
+        //   }
+
+        // }
+    //------------------------------------------------------------------------------------------------
+        
+        let number = 0
+
+
+        let com = parseInt(Math.random() * 50) + 1  // 0.1578 이런식으로 나오는 경우가 있어 방지용
+        console.log(`난수 값${com}`);
+
+        while(true){
+          su = parseInt(prompt('0~50 사이의 수를 입력하세요', 10))
+          number ++
+          if(com == su){
+            alert('정답입니다')
+            console.log(`시도 횟수${number}`)
+            break}
+
+          else if(com > su){
+            alert('숫자를 키우세요')
+          }
+
+          else {
+            alert('숫자를 줄이세요')
+
+          }
+          if (number > 10){
+            alert('오답이 너무 많습니다')
+            break
+          }
+
+        }
+        alert(`총 횟수 ${number}`)
+  
+  </script>
+  
+</body>
+</html>

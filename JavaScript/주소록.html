@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>주소록 (createElement 버전)</title>
+  <style>
+    table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+    th { background-color: #f2f2f2; }
+  </style>
+</head>
+<body>
+
+  <h1>주소록 (조립식)</h1>
+
+  <form>
+    <ul>
+      <li><label for="name">이름</label> <input type="text" id="name"></li>
+      <li><label for="tel">연락처</label> <input type="tel" id="tel"></li>
+      <li><label for="addr">주소</label> <input type="text" id="addr">
+      <button type="button" id="btn">추가하기</button></li>
+    </ul>
+  </form>
+  
+  <table id="address">
+    </table>
+
+  <script>
+    // 1. 요소 가져오기
+    let nameInput = document.querySelector('#name');
+    let telInput = document.querySelector('#tel');
+    let addrInput = document.querySelector('#addr');
+    let button = document.querySelector('#btn');
+    let table = document.querySelector('#address');
+
+    // 2. 데이터를 담을 배열
+    let memory = [];
+
+    // 3. 생성자 함수 (붕어빵 틀)
+    function Addp(name, tel, addr){
+      this.name = name;
+      this.tel = tel;
+      this.addr = addr;
+    }
+
+    // 4. 이벤트 연결
+    button.addEventListener('click', start);
+
+    // --- 데이터 처리 함수 ---
+    function start(){
+      // 유효성 검사 (빈칸 방지) - 살짝 추가해봤어요
+      if(nameInput.value === '' || telInput.value === ''){
+        alert('이름과 연락처는 필수입니다!');
+        return;
+      }
+
+      // 객체 생성 및 저장
+      let inform = new Addp(nameInput.value, telInput.value, addrInput.value);
+      memory.push(inform);
+
+      // 화면 그리기 함수 호출
+      showTable();
+
+      // 입력창 초기화 (센스)
+      nameInput.value = '';
+      telInput.value = '';
+      addrInput.value = '';
+      nameInput.focus();
+    }
+
+    // --- 화면 그리기 함수 (여기가 핵심!) ---
+    function showTable(){
+      // 1. 기존 테이블 싹 비우기 (초기화)
+      table.innerHTML = ''; 
+
+      // 2. [헤더 만들기] : 제목 줄은 매번 새로 그려줘야 함
+      // (innerHTML 방식에선 문자열로 썼던 부분)
+      let headerRow = document.createElement('tr');
+      
+      let headerList = ['순번', '이름', '연락처', '주소'];
+      
+      headerList.forEach(function(title){
+        let th = document.createElement('th');
+        th.textContent = title; // <th>제목</th>
+        headerRow.appendChild(th); // <tr>에 붙이기
+      });
+
+      table.appendChild(headerRow); // 테이블에 헤더 줄 붙이기
+
+
+      // 3. [데이터 목록 만들기] : 배열에 저장된 만큼 반복
+      memory.forEach(function(ele, idx){
+        
+        let tr = document.createElement('tr'); // 한 줄 생성
+
+        // (1) 순번 칸
+        let tdNo = document.createElement('td');
+        tdNo.textContent = idx + 1;
+        tr.appendChild(tdNo);
+
+        // (2) 이름 칸
+        let tdName = document.createElement('td');
+        tdName.textContent = ele.name;
+        tr.appendChild(tdName);
+
+        // (3) 연락처 칸
+        let tdTel = document.createElement('td');
+        tdTel.textContent = ele.tel;
+        tr.appendChild(tdTel);
+
+        // (4) 주소 칸
+        let tdAddr = document.createElement('td');
+        tdAddr.textContent = ele.addr;
+        tr.appendChild(tdAddr);
+
+        // 완성된 줄을 테이블에 붙이기
+        table.appendChild(tr);
+      });
+    }
+
+  </script>
+</body>
+</html>

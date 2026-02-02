@@ -1,0 +1,47 @@
+#container{
+  border: 1px solid #ccc;
+  width: 960px;
+  padding: 20px;
+  margin: 0 auto;     /* 화면 중앙에 배치 */
+}
+
+header {
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+section{
+  border: 1px solid #ccc;
+  width: 384px;
+  padding: 20px;
+  float: left;
+  margin: 0px 5px 20px;
+}
+
+aside{
+  background-color: aqua;
+  border: 1px solid #ccc;
+  width: 220px;
+  padding: 20px;
+  float: left;
+  margin-bottom: 20px;
+
+}
+
+/* #right{
+  background-color: aqua;
+  border: 1px solid #ccc;
+  width: 220px;
+  padding: 20px;
+  float: right;
+  margin-bottom: 20px;
+
+} */
+
+footer{
+  background-color: aquamarine;
+  border: 1px solid #ccc;
+  clear: both;
+  padding: 10px;
+}

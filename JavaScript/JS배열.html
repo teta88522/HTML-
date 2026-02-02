@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>배열</title>
+</head>
+<body>
+  <h1>배열(array)</h1>
+  <script>
+    //배열은 하나의 변수에 여러 데이터를 저장하는 자료구조
+    //배열의 데이터 가져오기 : index 사용 - LIKE 방 번호 start 0~
+    let colors = ['red','orange','yellow','green'];
+    let nums = [1,10,50,8,3,4,2,5]
+    console.log(colors);
+    console.log(colors[1]);
+    //배열의 크기 
+    console.log(colors.length);
+    //배열의 인덱스 가져오기
+    for(let idx in colors){
+      console.log(`인덱스: ${idx}`)
+    }
+    //배열의 요소 가져오기
+    for(let element of colors){
+      console.log(`엘리멘트:${element}`)
+    }
+    //배열 연결하기
+    let newArray = colors.concat(nums)
+    console.log(newArray)
+
+    //배열의 요소 -> 문자열로 나열
+    console.log(nums.join());
+    //배열의 요소 순서 뒤집기
+    console.log(nums.reverse())
+    // 배열의 요소 추가/제거
+    // 뒤에서 추가/제거
+    colors.push('black')
+    colors.pop()
+    colors.pop()
+    // 앞에서 추가 제거 
+    colors.unshift('흰색');
+    colors.shift();
+    console.log(colors)
+    
+    // 원하는 위치에서 추가/제거
+    // 원본 변화됨
+    colors.splice(1,2,'purple','pink','green')
+    console.log(colors)
+    // 원하는 위치에서 요소를 추출
+    // 원본 변화 없음
+    newArray = colors.slice(1,3);
+    console.log(colors);
+    console.log(newArray);
+    // 임의의 수(난수) 5개를 발생시켜서 배열에 저장하세요
+    // 수의 범위 : 1에서 ~ 100까지
+    // 중복된 경우는 저장하지 마세요
+    let numbers = [];
+    for(let i = 0 ; i < 5 ; i++){
+      let num = parseInt(Math.random() * 100 + 1)
+      if(numbers.indexOf(num) == -1){
+        numbers.push(num);
+      }
+      else{
+        i--
+      }
+    }
+
+    console.log(numbers.join(':'))
+
+    // while 로 해결한 버전 
+    // let count = 0;
+    // while(count < 5){
+    // let num = parseInt(Math.random() * 100 + 1)
+    //   if(numbers.indexOf(num) == -1){
+    //     count ++;
+    //     numbers.push(num);
+    //   }
+    // }
+
+    //배열의 인덱스와 요소를 가져오는 메소드
+    colors.forEach((ele,idx)=>{     
+    //익명 함수만 가능한 화살표 처리법
+      console.log(`${idx} : ${ele}`)
+    })
+
+    //배열의 요소를 변경해서 새로운 배열을 생성
+    newArray = nums.map(ele => parseInt( ele * 1.1)
+    
+  )
+  console.log(nums);
+  console.log(newArray)
+
+  // 배열의 요소 중에 조건에 만족하는 요소만 추출하기
+  newArray = nums.filter(ele => ele < 5 
+  
+)
+  console.log(newArray)
+  
+  let check = nums.every(ele => ele > 10 
+  )
+  console.log(check)
+  // some(or) 사용 및 함수 생성후 배치
+  check = nums.some(checkFunction)
+  console.log(check)
+
+  function checkFunction(ele){
+    return ele > 10 ;
+  }
+
+  //배열의 합 구하기ㅏ
+  let sum = nums.reduce((r, e) => r + e
+  )
+  console.log(sum)
+
+  //배열의 요소 정렬
+  //코드 값으로 오름차순 정렬(기본)
+  console.log(nums);
+  console.log(nums.sort((a,b) => a-b));  //오름 차순
+  console.log(nums.sort((a,b) => b-a));  //내림 차순 
+  console.log(colors);
+  console.log(colors.sort());     //오름 차순
+  console.log(colors.reverse());  //내림 차순 
+
+  // 배열의 합을 구해서 배열의 마지막 요소로 저장
+  // 출력을 하세요 (forEach() 활용)
+  // 메소드 활용
+  quest = [2,4,6,8,10]
+  answer = quest.reduce(function(r,e){
+    return r+e ;
+  })
+  quest.push(answer);
+  quest.forEach(function(ele,idx){       // 출력할 때 forEach 함
+    console.log(`index : ${idx} : element : ${ele},${quest}`)
+  });
+
+</script>
+</body>
+</html>

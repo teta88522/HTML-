@@ -1,0 +1,154 @@
+#container {
+  width: 1000px;
+  margin: 0 auto;
+}
+
+
+a{
+  text-decoration: none;
+}
+
+main{
+    border: 5px solid skyblue;
+}
+
+header{
+  overflow: hidden;
+  background-color: aquamarine; 
+}
+h2{
+    padding-left: 20px;
+}
+header img{
+  width: 50px;
+  height: 50px;
+  margin: 10px;
+
+  float: left;}
+
+#start ul{
+  float :right ;
+  list-style: none;
+  line-height: 40px;
+
+
+}
+
+
+
+#start a {
+      color:beige;
+      font-weight: bold;
+      
+      
+}
+
+
+#start ul li {
+  float: left;
+  padding: 0px 40px;
+
+}
+
+#lis{
+  list-style: none;
+text-align: center;
+background-color: beige;
+
+}
+
+#lis a{
+  color: red;
+
+}
+
+#lis a:hover{
+  color: blue;
+}
+
+#lis li{
+    display:inline-block;
+    padding: 0 30px;
+
+}
+
+#lis:has(a:hover) a:not(:hover){
+  opacity: 0.4;
+}
+
+.dog {
+  border: 2px dotted red;
+  border-radius: 30px;
+  margin: 0 10px;
+  padding: 10px;
+}
+
+#side{
+  background-color: palevioletred;
+  padding: 5px 10px;
+  margin: 5px;
+}
+
+
+figure{
+  text-align: center;
+  position: relative;
+  padding: 10px;
+}
+
+figure img{
+  width: 120px;
+  height: 120px;
+}
+
+.ns {
+  position: absolute;
+  right: -20px ;
+}
+
+
+      footer{
+        background-color: blue;
+    
+        text-align: center;
+          padding: 0px 10px;
+          margin: 0 auto;
+}
+      footer p{
+        margin-top: 0px;
+        color: aliceblue;
+      }
+
+#ns2{
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: 50px;
+  height: 50px;
+  background-color: beige;
+  border-radius: 30px;
+  text-align: center;
+}
+
+
+#d2:target,
+#d3:target,
+#d1:target{
+  background-color: aqua;
+}
+
+#start li:nth-child(2n){
+  background-color: red;
+}
+
+#start li:nth-child(2n+1){
+  background-color: blue;
+}
+
+#start li:first-child{
+  box-shadow: 5px 5px 7px #fff;
+}
+
+#start li:last-child{
+  box-shadow: 10px 10px 15px black;
+}

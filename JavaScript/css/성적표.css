@@ -1,0 +1,19 @@
+table {
+  border: solid 1px #ccc;
+  border-collapse: collapse;
+}
+
+td{
+  width: 50px;
+  height: 20px;
+  border: solid 1px #ccc;
+  border-collapse: collapse;
+  text-align: center;
+}
+th{
+  width: 50px;
+  height: 20px;
+  border: solid 1px #ccc;
+  border-collapse: collapse;
+  background-color: aquamarine;
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM</title>
+  <style>
+    /* #hide{
+      display: none;
+    } */
+     img{
+      width: 200px;
+      height: 200px;
+     }
+  </style>
+</head>
+<body>
+  <h1>문서객체모델</h1>
+  <div class="show">
+    <h3>보이는 텍스트</h3>
+    <p id="hide">숨기는 텍스트</p>
+  </div>
+  <ul>
+    <li class="list">클래스1</li>
+    <li class="list">클래스2</li>
+    <li class="list">클래스3</li>
+    <li class="list">클래스4</li>
+  </ul>
+  <img id="dog" src="../img/dog.png" alt="ddd">
+
+  <script>
+    //문서객체 다루기
+    //문서 객체 가져오기
+    let id = document.querySelector('#hide');
+    console.log(id)
+    id.innerHTML = '<a href="index.html">내용 수정됨</a>'
+    
+    let list = document.querySelectorAll('.list');
+    console.log(list)
+
+    let list1 = document.querySelector('li')
+    console.log(list1)
+
+    //태그안의 내용 가져오기 
+    let content1 = document.querySelector('.show').innerHTML;  //html 다 가져옴
+    let content2 = document.querySelector('.show').innerText;  //text 다 가져옴
+    let content3 = document.querySelector('.show').textContent;  //안보이는 text까지 다 가져옴
+    console.log(content1)
+    console.log(content2)
+    console.log(content3)
+    
+    //이미지 변경
+    let dog = document.querySelector('#dog');
+    // dog.src = '../img/Spring.jpg';
+    dog.setAttribute('src','../img/Spring.jpg')
+    //스타일 변경
+    dog.style.borderRadius = '50%'
+    // 요소 삭제
+    // dog.remove()
+
+    // 표준이벤트 처리
+    dog.addEventListener('mouseover',function(){
+      dog.setAttribute('src' , '../img/GGUL.jpg')
+    });
+    dog.addEventListener('mouseout',function(){
+      dog.setAttribute('src','../img/dog.png')
+    } )
+
+    // 이벤트 전파(부모:이벤트, 자식 :이벤트)
+    let p = document.querySelector('.show')
+    p.addEventListener('click', function(){
+      alert('부모 이벤트 실행');
+    }, false) ;
+
+    id.addEventListener('click',function(){
+      alert('자식 이벤트 실행');
+      event.stopPropagation()    // 자식만 걸림
+    }, false) ;
+
+
+    
+  </script>
+
+</body>
+</html>

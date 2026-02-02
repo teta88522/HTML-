@@ -1,0 +1,43 @@
+#container{
+  width: 600px;
+  margin: 0 auto;
+  border: 1px solid #ccc;
+  padding: 20px;
+}
+
+header{
+  font-weight: bolder;
+  font-size: large;
+}
+
+form label{
+      display: inline-block;
+}
+
+legend{
+  color: blue;
+  font-weight: bold;
+}
+
+#c1 label{
+  width: 50px;
+}
+
+li{
+   padding-bottom: 5px;
+}
+
+
+
+ul li{
+  list-style: none;
+}
+
+
+fieldset{
+  border: none;
+
+}
+
+
+

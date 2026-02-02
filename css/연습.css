@@ -1,0 +1,134 @@
+*{
+  box-sizing: border-box;
+  font-family:"맑은 고딕";
+}
+
+#container{
+  width: 1000px;
+  margin: 0 auto;
+}
+
+header h1 {
+  text-align: center;
+
+}
+
+nav{
+    background-color: black;
+    overflow: hidden;
+}
+
+nav ul {
+  padding: 0;
+  margin: 0;
+}
+nav li{
+  float: left;
+  color: white;
+
+  list-style: none;
+
+
+}
+nav li:last-child{
+  float: right ;
+}
+
+nav a{
+  color: #fff;
+  text-decoration: none;
+  padding: 20px ;
+  display: block;
+}
+
+nav a:hover{
+  color: black;
+  background-color: yellow;
+}
+
+
+aside{
+  float: left;
+  width: 200px;
+  height: 500px;
+  text-align: center;
+  background-color: #ddd;
+}
+
+section{
+  float: left;
+  width: 600px;
+  height: 500px;
+  text-align: center;
+  padding: 20px;
+}
+
+section h2{
+  position: relative;
+  bottom:10px
+}
+
+form{
+  width: 500px;
+  background-color: #ddd;
+  margin: 0 auto;
+  padding-top: 20px;
+  font-weight: bold;
+}
+
+form ul{
+  padding: 0;
+}
+
+
+form ul li{
+  list-style: none;
+  padding: 5px;
+  margin-bottom: 5px;
+
+
+}
+
+.f1 li{
+  border-radius: 5px;
+  background-color: rgba(255,255,255,0.5);
+  border: 1px solid #fff;
+}
+legend{
+  font-size: larger;
+  font-weight: bold;
+}
+
+label{
+  width: 130px;
+  float: left;
+}
+input{
+  width: 250px;
+  padding: 3px;
+}
+
+button{
+  width: 150px;
+  border: none;
+  border-radius: 30px;
+  background-color: #fef;
+  padding: 15px;
+}
+
+
+fieldset{
+  border: none;
+}
+
+.f2{
+  padding-bottom: 30px;
+}
+footer{
+  background-color: #bbb;
+  clear: both;      /* float 빈 영역을 채울때 해제하는것 중요!! */
+  text-align: center;
+  padding: 10px;
+
+}
+

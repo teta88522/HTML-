@@ -1,0 +1,33 @@
+#container {
+  width: 1180px;
+  margin: 0 auto;
+  text-align: center;
+  border: 2px solid #ccc;
+  overflow: hidden;   /* float 띄웠는데 테두리를 포함시킬경우 */
+  
+}
+.travel-card{
+  border: 2px solid #ccc;
+  border-radius: 5%;
+  text-align: center;
+  width: 250px;
+  height: 340px;
+  padding: 10px;
+  float: left;
+  margin:10px;
+}
+h3{
+  padding: 20px 0 0;
+  position: relative;
+  top: 5px;
+}
+.travel-card p{
+  padding: 10px 0px;
+}
+img {
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  position: relative;
+  top: 15px;
+}

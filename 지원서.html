@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>국제개발자지원서</title>
+  <link rel="stylesheet" href="css/지원서.css">
+</head>
+<body>
+  <div id="container">
+    <header>
+      <h1>국제 개발자 지원서</h1>
+      <p>HTML,CSS,javascript에 대한 기술적 이해와 경험이 있는 분을 찾습니다.</p>
+    </header>
+    <hr>
+    <form action="login.php" method="post" name="js"> 
+      <fieldset id="c1">
+        <legend>개인정보</legend>
+        <ul>
+          <li><label for="name">이름</label>
+          <input type="text" id="name" name="name" placeholder="공백 없이 입력하세요"></li>
+          <li><label for="num">연락처</label>
+          <input type="number" id="num" name="num"></li>
+        </ul>
+      </fieldset>
+      <fieldset class="c2">
+        <legend>지원분야</legend>
+        <ul>
+          
+            <li><label><input type="radio" name="giwon" value="web_p" checked>웹퍼블리싱</label></li>
+            <li><label><input type="radio" name="giwon" value="web_a">웹 애플리케이션 개발</label></li>
+            <li><label><input type="radio" name="giwon" value="coad">개발 환경 개선</label></li>
+        </ul>
+      </fieldset>
+      <fieldset class="c3">
+      <legend>지원 동기</legend>
+      <ul>
+        <li><textarea name="dong" id="dong" cols="60" rows="5" placeholder="지원 동기를 간략히 써 주세요"></textarea></li>
+        <li><input type="submit" value="접수하기">
+        <input type="reset" value="다시쓰기"></li>
+        </ul>
+      </fieldset>
+    </form>
+  </div>
+</body>
+</html>

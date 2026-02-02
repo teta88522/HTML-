@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h1>내장객체</h1>
+  <script>
+    //내장객체 : 미리 정의 되어진 객체
+    //날짜 데이터
+    let today = new Date();
+    console.log(today);
+    let year = today.getFullYear();
+    let month = today.getMonth();
+    let date = today.getDate();
+    let day = today.getDay();
+    
+
+    switch(day){
+      case 0 : day = '일요일'
+      break
+      case 1 : day = '월요일'
+      break
+      case 2 : day = '화요일'
+      break
+      case 3 : day = '수요일'
+      break
+      case 4 : day = '목요일'
+      break
+      case 5 : day = '금요일'
+      break
+      default : day = '토요일'
+
+    }
+    console.log(`${year}.${month+1}.${date}.${day}`)
+    console.log(new Date(1));
+    console.log(today.getTime());
+    console.log(new Date(1769481948492));
+    console.log(today.toLocaleDateString());
+    console.log(today.toLocaleTimeString());
+    console.log(today.toLocaleString());
+
+    //크리스마스 까지 몇 일 남았으까잉
+    let now = new Date()
+    let chris = new Date('2026-12-25')
+    let remain = Math.floor((chris - now)/( 1000 * 60 * 60 * 24 ))
+    console.log((remain))
+
+    //수업시작한지 얼마나 되었을까요잉 
+    let firstday = new Date('2025-12-30');
+    let passday =  Math.floor((today - firstday)/( 1000 * 60 * 60 * 24 ))
+    console.log(`${passday}일 되었어요~`)
+
+    let birth = new Date('2026-04-27')
+    let dday =  Math.floor((birth - today)/( 1000 * 60 * 60 * 24 ))
+    console.log(`${dday}일 남았어요~`)
+
+    //Math 객체, 객체 생성하지 않고 사용
+    let randNum = Math.floor(Math.random() * 81) + 20
+
+    //로또 만들기
+  
+    
+    for (let f = 0; f < 5 ; f++){
+    let lotto = []
+
+    while(lotto.length < 6){
+      let lottoNum = Math.floor(Math.random() * 45) + 1
+  
+      if(lotto.indexOf(lottoNum) == -1){    
+      lotto.push(lottoNum)
+    }
+}     console.log(lotto.join('\t'))
+    }
+
+    //문자열 객체
+    let str = "SSSSSSSSIIIIIIIIUUUUUUUUUUUU"
+
+
+    console.log(str.length + '글자')
+
+    //문자열 실습
+    // str = ' 1A34b 7c9z';
+    // console.log(str.charAt(8)); 
+    // console.log(str.charCodeAt(2)); 
+    // console.log(String.fromCharCode(65)); 
+    // console.log(str.concat('XYZ')); 
+    // console.log(str.indexOf('b')); 
+    // console.log(str.match('b')); 
+    // console.log(str.replace('4b', 'b5')); 
+    // console.log(str.search('y')); 
+    // console.log(str.slice(3,7)); 
+    // console.log(str.split(' ')); 
+    // console.log(str.substr(3,7)); 
+    // console.log(str.substring(3,7)); 
+    // console.log(str.toLowerCase()); 
+    // console.log(str.toUpperCase()); 
+    // console.log(str.trim()); 
+
+    //주민번호를 이용해서 나이와 성별 출력
+    //1이면 남자, 2면 여자
+    //3이면 2000이후 남자, 4면 2000이후 여자
+    //5면 귀화한 남자, 6이면 귀화한 여자
+    //나이 계산
+    //'나이는 00살 성별은 ~입니다 '
+
+    let idNum = '010427-4234567'
+    let gender = ''
+    let age = 0
+    let currentYear=new Date()
+    let yb = currentYear.getFullYear() - 2000
+
+    switch(idNum.charAt(7)){
+      case '1' : gender = '남자'
+      break;
+      case '2' : gender = '여자';
+      break;
+      case '3' : gender ='남자(2000년 이후)'
+      break;
+      case '4' : gender = '여자(2000년 이후)'
+      break;
+      case '5' : gender = '남자(귀화)'
+      break;
+      case '6' : gender = '여자(귀화)'
+      break;
+      default : '누구세요'
+    }
+
+    age = yb - parseInt(idNum.slice(0,2)) 
+    if(age < 0 ){
+    age += 100}
+
+    console.log(`나이는 ${age} 성별은 ${gender}`)
+    </script>
+</body> 
+</html>
