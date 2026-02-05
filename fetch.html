@@ -16,9 +16,10 @@
   .then(data => {
    const ulDom = document.createElement('ul'); // <ul></ul>
     for(let ele of data){
-    // console.log(ele)
+    console.log(ele)
+    const area = ele.TEL.substring(0,ele.TEL.indexOf(")"));
     const lidom = document.createElement('li') 
-    lidom.innerHTML +=`${ele.NAME},${ele.STUDNO}`
+    lidom.innerHTML +=`${ele.STUDNO},${ele.NAME},${area}`
     ulDom.appendChild(lidom) 
 }
 document.querySelector('#container').appendChild(ulDom)
